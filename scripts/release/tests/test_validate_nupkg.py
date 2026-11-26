@@ -22,12 +22,14 @@ class PackageValidationTests(unittest.TestCase):
         nuspec = f'''<package><metadata><id>{package_id}</id><version>{version}</version>
           <repository commit="{'a' * 40}" />
           <dependencies><group targetFramework="net8.0"><dependency id="AtomUI.Core" version="{dependency}" /></group>
-          <group targetFramework="net10.0"><dependency id="AtomUI.Core" version="{dependency}" /></group></dependencies>
+          <group targetFramework="net10.0"><dependency id="AtomUI.Core" version="{dependency}" /></group>
+          <group targetFramework="net11.0"><dependency id="AtomUI.Core" version="{dependency}" /></group></dependencies>
           </metadata></package>'''
         files = {
             "AtomUI.Icons.Material.nuspec": "not xml" if malformed else nuspec,
             "lib/net8.0/AtomUI.Icons.Material.dll": b"MZ-net8-fixture",
             "lib/net10.0/AtomUI.Icons.Material.dll": b"MZ-net10-fixture",
+            "lib/net11.0/AtomUI.Icons.Material.dll": b"MZ-net11-fixture",
             "LICENSE": "license", "README.nuget.md": "readme", "logo.png": b"icon",
         }
         if missing:
@@ -52,7 +54,7 @@ class PackageValidationTests(unittest.TestCase):
         report = json.loads(result.stdout)
         self.assertEqual("AtomUI.Icons.Material", report["package_id"])
         self.assertEqual("6.2.7", report["version"])
-        self.assertEqual(["net10.0", "net8.0"], report["frameworks"])
+        self.assertEqual(["net8.0", "net10.0", "net11.0"], report["frameworks"])
         self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), report["sha256"])
 
     def test_rejects_wrong_identity_version_or_dependency(self):
@@ -68,7 +70,10 @@ class PackageValidationTests(unittest.TestCase):
         self.assertEqual(0, result.returncode, result.stderr)
 
     def test_rejects_missing_framework_or_package_resources(self):
-        for missing in ("lib/net8.0/AtomUI.Icons.Material.dll", "lib/net10.0/AtomUI.Icons.Material.dll", "LICENSE", "README.nuget.md", "logo.png"):
+        for missing in (
+            "lib/net8.0/AtomUI.Icons.Material.dll", "lib/net10.0/AtomUI.Icons.Material.dll",
+            "lib/net11.0/AtomUI.Icons.Material.dll", "LICENSE", "README.nuget.md", "logo.png",
+        ):
             with self.subTest(missing=missing):
                 self.assertNotEqual(0, self.run_validator(self.package(missing=missing)).returncode)
 

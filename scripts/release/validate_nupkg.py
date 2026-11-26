@@ -13,7 +13,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 PACKAGE_ID = "AtomUI.Icons.Material"
-FRAMEWORKS = ("net10.0", "net8.0")
+FRAMEWORKS = ("net8.0", "net10.0", "net11.0")
 
 
 @dataclass(frozen=True)
@@ -70,7 +70,7 @@ def validate_package(path: Path, expected_version: str, expected_atomui_version:
         raise ValueError("Package ID or version does not match the release")
     groups = metadata.findall("dependencies/group")
     if sorted(group.get("targetFramework", "") for group in groups) != sorted(FRAMEWORKS):
-        raise ValueError("Dependency target frameworks must be net8.0 and net10.0")
+        raise ValueError(f"Dependency target frameworks must be {', '.join(FRAMEWORKS)}")
     for group in groups:
         dependencies = group.findall("dependency")
         if len(dependencies) != 1 or dependencies[0].get("id") != "AtomUI.Core":

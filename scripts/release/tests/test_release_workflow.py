@@ -27,13 +27,15 @@ class ReleaseWorkflowTests(unittest.TestCase):
         nuspec = f'''<package><metadata><id>AtomUI.Icons.Material</id><version>6.2.7</version>
           <repository commit="{'a' * 40}" />
           <dependencies><group targetFramework="net8.0"><dependency id="AtomUI.Core" version="6.2.7" /></group>
-          <group targetFramework="net10.0"><dependency id="AtomUI.Core" version="6.2.7" /></group></dependencies>
+          <group targetFramework="net10.0"><dependency id="AtomUI.Core" version="6.2.7" /></group>
+          <group targetFramework="net11.0"><dependency id="AtomUI.Core" version="6.2.7" /></group></dependencies>
           </metadata></package>'''
         with zipfile.ZipFile(self.package, "w") as archive:
             for name, contents in {
                 "AtomUI.Icons.Material.nuspec": nuspec,
                 "lib/net8.0/AtomUI.Icons.Material.dll": b"MZ-net8-fixture",
                 "lib/net10.0/AtomUI.Icons.Material.dll": b"MZ-net10-fixture",
+                "lib/net11.0/AtomUI.Icons.Material.dll": b"MZ-net11-fixture",
                 "LICENSE": "license", "README.nuget.md": "readme", "logo.png": b"logo",
             }.items():
                 archive.writestr(name, contents)

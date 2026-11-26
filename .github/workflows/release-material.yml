@@ -46,9 +46,12 @@ jobs:
           if ($version -ne $atomui) { throw 'Material and AtomUI versions must match' }
           "version=$version" >> $env:GITHUB_OUTPUT
           "atomui_version=$atomui" >> $env:GITHUB_OUTPUT
-      - uses: actions/setup-dotnet@v5
+      - name: Set up .NET 10 and 11
+        uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: |
+            10.0.x
+            11.0.x
       - uses: actions/setup-python@v6
         with:
           python-version: '3.x'
@@ -100,7 +103,7 @@ jobs:
           ref: ${{ inputs.SourceRef }}
       - uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '11.0.x'
       - uses: actions/setup-python@v6
         with:
           python-version: '3.x'

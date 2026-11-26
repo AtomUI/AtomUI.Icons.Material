@@ -28,6 +28,7 @@ description: Use when preparing, reviewing, validating, tagging, or publishing a
 | Published project | `src/AtomUI.Icons.Material/AtomUI.Icons.Material.csproj` |
 | Release workflow | `.github/workflows/release-material.yml` |
 | Version resolver | `scripts/release/resolve_release_version.py` |
+| SDK and release targets | `global.json`, `build/Common.props`; .NET 11 SDK with `net8.0`, `net10.0`, and `net11.0` package assets |
 
 ## Release workflow
 
@@ -36,8 +37,8 @@ description: Use when preparing, reviewing, validating, tagging, or publishing a
 3. When assets, generator code, or generated output changed, build the generator and run it from its output directory because it resolves repository paths from the current working directory:
 
    ```sh
-   dotnet build src/AtomUI.Icons.Material.Generator/AtomUI.Icons.Material.Generator.csproj -c Release -f net10.0
-   (cd .artifacts/bin/Release/net10.0 && dotnet AtomUI.Icons.Material.Generator.dll)
+   dotnet build src/AtomUI.Icons.Material.Generator/AtomUI.Icons.Material.Generator.csproj -c Release -f net11.0
+   (cd .artifacts/bin/Release/net11.0 && dotnet AtomUI.Icons.Material.Generator.dll)
    ```
 
    Review the generated diff, then run it again and require no further diff.
