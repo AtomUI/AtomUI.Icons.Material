@@ -84,10 +84,13 @@ try { & {
         result, audit = self.run_publish_step()
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
         self.assertEqual(1, audit["push_count"])
+        push_args = audit["push_args"]
+        self.assertEqual(["nuget", "push"], push_args[:2])
+        self.assertTrue(self.package.samefile(push_args[2]))
         self.assertEqual([
-            "nuget", "push", str(self.package), "--api-key", "test-only-key",
+            "--api-key", "test-only-key",
             "--source", "https://api.nuget.org/v3/index.json",
-        ], audit["push_args"])
+        ], push_args[3:])
         self.assertEqual(0, audit["requests"])
         self.assertEqual(0, audit["sleeps"])
 
