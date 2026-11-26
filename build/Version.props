@@ -1,8 +1,8 @@
 <Project>
     <PropertyGroup>
         <NoWarn>$(NoWarn);CS7035</NoWarn>
-        <AvaloniaVersion>12.1.4</AvaloniaVersion>
-        <AtomUIVersion>6.2.7</AtomUIVersion>
-        <MaterialVersion>6.2.7</MaterialVersion>
+        <AvaloniaVersion>12.2.0</AvaloniaVersion>
+        <AtomUIVersion>6.3.0</AtomUIVersion>
+        <MaterialVersion>6.3.0</MaterialVersion>
     </PropertyGroup>
 </Project>

@@ -9,12 +9,7 @@ internal static class GeneratedThemeSchema
     {
     };
 
-    private static readonly ThemeAlgorithmDescriptor[] s_algorithms = new ThemeAlgorithmDescriptor[]
-    {
-    };
-
     internal static global::System.Collections.Generic.IReadOnlyList<TokenDescriptor> GetGlobalTokens() => s_globalTokens;
-    internal static global::System.Collections.Generic.IReadOnlyList<ThemeAlgorithmDescriptor> GetAlgorithms() => s_algorithms;
 }
 
 internal static class GeneratedThemeSchemaDescriptorFactory
@@ -27,12 +22,9 @@ internal static class GeneratedThemeSchemaDescriptorFactory
                 ControlTokenIdentity.ForControl(typeof(global::MaterialGallery.Controls.IconGallery), "MaterialGallery", "IconGallery"),
                 new TokenDescriptor[]
                 {
-                    TokenDescriptor.CreateGenerated("GalleryIconSize", 0, TokenStage.Control, TokenValueCodec<global::System.Double>.Instance, global::MaterialGallery.Controls.DesignTokens.IconGalleryTokenKind.GalleryIconSize, GeneratedTokenAccessor_IconGallery_161D5AB171EE85ED.Instance, 1),
-                    TokenDescriptor.CreateGenerated("InfoItemSize", 1, TokenStage.Control, TokenValueCodec<global::System.Double>.Instance, global::MaterialGallery.Controls.DesignTokens.IconGalleryTokenKind.InfoItemSize, GeneratedTokenAccessor_IconGallery_161D5AB171EE85ED.Instance, 1),
-                    TokenDescriptor.CreateGenerated("SearchInputMargin", 2, TokenStage.Control, TokenValueCodec<global::Avalonia.Thickness>.Instance, global::MaterialGallery.Controls.DesignTokens.IconGalleryTokenKind.SearchInputMargin, GeneratedTokenAccessor_IconGallery_161D5AB171EE85ED.Instance, 1),
+                    TokenDescriptor.CreateGenerated("SearchInputMargin", 0, TokenStage.Control, TokenValueCodec<global::Avalonia.Thickness>.Instance, global::MaterialGallery.Controls.DesignTokens.IconGalleryTokenKind.SearchInputMargin, GeneratedTokenAccessor_IconGallery_161D5AB171EE85ED.Instance, 1),
                 },
-                static () => new global::MaterialGallery.Controls.IconGalleryToken(),
-                static (token, appearance) => ((global::MaterialGallery.Controls.IconGalleryToken)token).CalculateTokenValues(appearance == global::AtomUI.Theme.ThemeAppearance.Dark)
+                static () => new global::MaterialGallery.Controls.IconGalleryToken()
             );
     }
 
@@ -41,7 +33,13 @@ internal static class GeneratedThemeSchemaDescriptorFactory
         return
             new ControlTokenDescriptor(
                 typeof(global::MaterialGallery.Controls.IconInfoItem),
-                ControlTokenIdentity.ForControl(typeof(global::MaterialGallery.Controls.IconInfoItem), "MaterialGallery", "IconInfoItem")
+                ControlTokenIdentity.ForControl(typeof(global::MaterialGallery.Controls.IconInfoItem), "MaterialGallery", "IconInfoItem"),
+                new TokenDescriptor[]
+                {
+                    TokenDescriptor.CreateGenerated("GalleryIconSize", 0, TokenStage.Control, TokenValueCodec<global::System.Double>.Instance, global::MaterialGallery.Controls.DesignTokens.IconInfoItemTokenKind.GalleryIconSize, GeneratedTokenAccessor_IconInfoItem_94298F31C4419CF6.Instance, 1),
+                    TokenDescriptor.CreateGenerated("InfoItemSize", 1, TokenStage.Control, TokenValueCodec<global::System.Double>.Instance, global::MaterialGallery.Controls.DesignTokens.IconInfoItemTokenKind.InfoItemSize, GeneratedTokenAccessor_IconInfoItem_94298F31C4419CF6.Instance, 1),
+                },
+                static () => new global::MaterialGallery.Controls.IconInfoItemToken()
             );
     }
 
@@ -55,9 +53,7 @@ internal sealed class GeneratedTokenAccessor_IconGallery_161D5AB171EE85ED : Toke
     {
         switch (slot)
         {
-            case 0: return ((global::MaterialGallery.Controls.IconGalleryToken)token).GalleryIconSize;
-            case 1: return ((global::MaterialGallery.Controls.IconGalleryToken)token).InfoItemSize;
-            case 2: return ((global::MaterialGallery.Controls.IconGalleryToken)token).SearchInputMargin;
+            case 0: return ((global::MaterialGallery.Controls.IconGalleryToken)token).SearchInputMargin;
             default: throw new global::System.ArgumentOutOfRangeException(nameof(slot));
         }
     }
@@ -66,9 +62,7 @@ internal sealed class GeneratedTokenAccessor_IconGallery_161D5AB171EE85ED : Toke
     {
         switch (slot)
         {
-            case 0: ((global::MaterialGallery.Controls.IconGalleryToken)token).GalleryIconSize = (global::System.Double)value!; return;
-            case 1: ((global::MaterialGallery.Controls.IconGalleryToken)token).InfoItemSize = (global::System.Double)value!; return;
-            case 2: ((global::MaterialGallery.Controls.IconGalleryToken)token).SearchInputMargin = (global::Avalonia.Thickness)value!; return;
+            case 0: ((global::MaterialGallery.Controls.IconGalleryToken)token).SearchInputMargin = (global::Avalonia.Thickness)value!; return;
             default: throw new global::System.ArgumentOutOfRangeException(nameof(slot));
         }
     }
@@ -77,9 +71,42 @@ internal sealed class GeneratedTokenAccessor_IconGallery_161D5AB171EE85ED : Toke
     {
         switch (slot)
         {
-            case 0: return global::AtomUI.Theme.Schema.ThemeResourceValue.Project(((global::MaterialGallery.Controls.IconGalleryToken)token).GalleryIconSize);
-            case 1: return global::AtomUI.Theme.Schema.ThemeResourceValue.Project(((global::MaterialGallery.Controls.IconGalleryToken)token).InfoItemSize);
-            case 2: return global::AtomUI.Theme.Schema.ThemeResourceValue.Project(((global::MaterialGallery.Controls.IconGalleryToken)token).SearchInputMargin);
+            case 0: return global::AtomUI.Theme.Schema.ThemeResourceValue.Project(((global::MaterialGallery.Controls.IconGalleryToken)token).SearchInputMargin);
+            default: throw new global::System.ArgumentOutOfRangeException(nameof(slot));
+        }
+    }
+}
+
+internal sealed class GeneratedTokenAccessor_IconInfoItem_94298F31C4419CF6 : TokenValueAccessor
+{
+    internal static readonly GeneratedTokenAccessor_IconInfoItem_94298F31C4419CF6 Instance = new GeneratedTokenAccessor_IconInfoItem_94298F31C4419CF6();
+
+    public override object GetValue(global::AtomUI.Theme.DesignTokens.AbstractDesignToken token, int slot)
+    {
+        switch (slot)
+        {
+            case 0: return ((global::MaterialGallery.Controls.IconInfoItemToken)token).GalleryIconSize;
+            case 1: return ((global::MaterialGallery.Controls.IconInfoItemToken)token).InfoItemSize;
+            default: throw new global::System.ArgumentOutOfRangeException(nameof(slot));
+        }
+    }
+
+    public override void SetValue(global::AtomUI.Theme.DesignTokens.AbstractDesignToken token, int slot, object value)
+    {
+        switch (slot)
+        {
+            case 0: ((global::MaterialGallery.Controls.IconInfoItemToken)token).GalleryIconSize = (global::System.Double)value!; return;
+            case 1: ((global::MaterialGallery.Controls.IconInfoItemToken)token).InfoItemSize = (global::System.Double)value!; return;
+            default: throw new global::System.ArgumentOutOfRangeException(nameof(slot));
+        }
+    }
+
+    public override object ProjectResourceValue(global::AtomUI.Theme.DesignTokens.AbstractDesignToken token, int slot)
+    {
+        switch (slot)
+        {
+            case 0: return global::AtomUI.Theme.Schema.ThemeResourceValue.Project(((global::MaterialGallery.Controls.IconInfoItemToken)token).GalleryIconSize);
+            case 1: return global::AtomUI.Theme.Schema.ThemeResourceValue.Project(((global::MaterialGallery.Controls.IconInfoItemToken)token).InfoItemSize);
             default: throw new global::System.ArgumentOutOfRangeException(nameof(slot));
         }
     }

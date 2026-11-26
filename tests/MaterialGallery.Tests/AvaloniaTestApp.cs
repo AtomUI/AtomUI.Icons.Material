@@ -1,6 +1,7 @@
 using AtomUI;
-using AtomUI.Desktop.Controls;
-using AtomUI.Toolkits.GalleryBase;
+using AtomUI.Desktop.Controls.Themes.AntDesign;
+using AtomUI.DesignLanguages.AntDesign;
+using AtomUI.Theme;
 using Avalonia;
 using Avalonia.Headless;
 using ReactiveUI.Avalonia;
@@ -42,7 +43,12 @@ public static class TestAppBuilder
                          .UseReactiveUI(build =>
                              build.ConfigureViewLocator(locator =>
                                  global::MaterialGallery.MaterialGalleryModule.RegisterViews(locator)))
-                         .UseAtomUI(BaseGalleryApplication.ConfigureCore);
+                         .UseAtomUI(static builder =>
+                         {
+                             BaseGalleryApplication.ConfigureCore(builder);
+                             builder.UseAntDesign(static language => language.AddDesktopControls());
+                             builder.WithInitialTheme(ThemeSelection.Of<AntDesignLanguage>().WithTheme(AntDesignThemes.DaybreakBlue));
+                         });
     }
 }
 

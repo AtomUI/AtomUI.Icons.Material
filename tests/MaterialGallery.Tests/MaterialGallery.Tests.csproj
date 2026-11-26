@@ -19,6 +19,8 @@
                           PrivateAssets="all" />
         <PackageReference Include="AtomUI.Controls.I18n.PtBR" />
         <PackageReference Include="AtomUI.Desktop.Controls.I18n.PtBR" />
+        <PackageReference Include="AtomUI.Desktop.Controls.Themes.AntDesign" />
+        <PackageReference Include="AtomUI.DesignLanguages.AntDesign" />
     </ItemGroup>
 
     <ItemGroup>

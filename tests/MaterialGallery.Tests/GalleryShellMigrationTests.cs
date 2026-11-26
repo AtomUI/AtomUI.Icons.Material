@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using AtomUI;
 using AtomUI.Controls;
 using AtomUI.Localization;
@@ -240,13 +241,17 @@ public class GalleryShellMigrationTests
             var targetSidebarWidth = initialCollapsed
                 ? MaterialGalleryModule.GetConfiguration().Shell.SidebarWidth
                 : navMenu.InlineCollapsedWidth;
-            SpinWait.SpinUntil(() =>
+            var frame = new DispatcherFrame();
+            var elapsed = Stopwatch.StartNew();
+            using var animationCheck = DispatcherTimer.Run(() =>
             {
-                Dispatcher.UIThread.RunJobs();
                 window.UpdateLayout();
-                return Math.Abs(sidebar.Bounds.Width - targetSidebarWidth) <= 0.5;
-            }, TimeSpan.FromSeconds(3)).ShouldBeTrue(
-                $"sidebar collapse animation should reach its target width of {targetSidebarWidth}");
+                frame.Continue = Math.Abs(sidebar.Bounds.Width - targetSidebarWidth) > 0.5 &&
+                                 elapsed.Elapsed < TimeSpan.FromSeconds(3);
+                return frame.Continue;
+            }, TimeSpan.FromMilliseconds(16), DispatcherPriority.Background);
+            Dispatcher.UIThread.PushFrame(frame);
+            sidebar.Bounds.Width.ShouldBe(targetSidebarWidth, 0.5, "sidebar width after the animation");
             using var toggledFrame = window.CaptureRenderedFrame();
 
             navMenu.IsInlineCollapsed.ShouldBe(!initialCollapsed);
