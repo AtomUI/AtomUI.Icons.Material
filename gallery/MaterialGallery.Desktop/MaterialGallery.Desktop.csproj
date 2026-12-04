@@ -33,6 +33,7 @@
         <PackageReference Include="Avalonia.Desktop" />
         <PackageReference Include="AtomUI.Desktop.Controls.Themes.AntDesign" />
         <PackageReference Include="AtomUI.DesignLanguages.AntDesign" />
+        <PackageReference Include="AtomUI.Fonts.AlibabaSans" />
         <PackageReference Include="AtomUI.Generator"
                           OutputItemType="Analyzer"
                           ReferenceOutputAssembly="false"

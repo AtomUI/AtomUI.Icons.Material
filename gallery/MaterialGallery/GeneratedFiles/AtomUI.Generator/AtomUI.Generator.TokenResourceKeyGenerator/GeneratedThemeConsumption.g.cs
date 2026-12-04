@@ -33,5 +33,6 @@ internal static class GeneratedThemeConsumption
         new GlobalConsumerEntry("MaterialGallery", "IconInfoItem", "FontSizeSM", "axaml"),
         new GlobalConsumerEntry("MaterialGallery", "IconInfoItem", "PaddingXS", "axaml"),
         new GlobalConsumerEntry("MaterialGallery", "IconInfoItem", "SpacingLG", "axaml"),
+        new GlobalConsumerEntry("MaterialGallery", "IconInfoItem", "StateTransitionDuration", "code"),
     };
 }

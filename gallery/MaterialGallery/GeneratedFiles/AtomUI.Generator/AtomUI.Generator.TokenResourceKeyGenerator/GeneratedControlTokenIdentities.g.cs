@@ -5,9 +5,11 @@ namespace MaterialGallery.Controls
     partial class IconGalleryToken : global::AtomUI.Theme.DesignTokens.IControlToken
     {
         static global::AtomUI.Theme.Schema.ControlTokenIdentity global::AtomUI.Theme.DesignTokens.IControlToken.ControlIdentity => global::MaterialGallery.Controls.DesignTokens.IconGalleryTokens.Identity;
+        static string global::AtomUI.Theme.DesignTokens.IControlToken.TokenSchemaDigest => "aa39929453bb73063950a647cddd1e3a50364e574a87ba14e308284b0a144b4b";
     }
     partial class IconInfoItemToken : global::AtomUI.Theme.DesignTokens.IControlToken
     {
         static global::AtomUI.Theme.Schema.ControlTokenIdentity global::AtomUI.Theme.DesignTokens.IControlToken.ControlIdentity => global::MaterialGallery.Controls.DesignTokens.IconInfoItemTokens.Identity;
+        static string global::AtomUI.Theme.DesignTokens.IControlToken.TokenSchemaDigest => "aa39929453bb73063950a647cddd1e3a50364e574a87ba14e308284b0a144b4b";
     }
 }

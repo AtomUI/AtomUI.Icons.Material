@@ -1,5 +1,6 @@
 using AtomUI.Animations;
 using AtomUI.Controls;
+using AtomUI.Theme.Resources;
 using AtomUI.Utils;
 using Avalonia;
 using Avalonia.Controls;
@@ -66,7 +67,8 @@ public class IconInfoItem : TemplatedControl, IMotionAwareControl
             if (force || Transitions == null)
             {
                 Transitions = [
-                    TransitionUtils.CreateTransition<SolidColorBrushTransition>(BackgroundProperty)
+                    TransitionUtils.CreateTransition<SolidColorBrushTransition>(BackgroundProperty,
+                                                                               SharedTokenKind.StateTransitionDuration)
                 ];
             }
         }

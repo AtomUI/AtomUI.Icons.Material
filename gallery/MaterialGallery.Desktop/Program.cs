@@ -1,4 +1,5 @@
 ﻿using AtomUI;
+using AtomUI.Fonts.AlibabaSans;
 using Avalonia;
 using ReactiveUI.Avalonia;
 
@@ -46,6 +47,7 @@ internal class Program
                                         MaterialGalleryModule.RegisterViews(locator)))
                                 .UseAtomUIPlatformDetect(windowingPlatform)
                                 .WithAtomUIDefaultOptions()
+                                .WithFontAlibabaSans()
                                 .UseAtomUI(GalleryApplication.Configure);
 #if DEBUG
         builder = builder.WithDeveloperTools();

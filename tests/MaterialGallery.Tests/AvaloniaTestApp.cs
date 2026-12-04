@@ -1,6 +1,7 @@
 using AtomUI;
 using AtomUI.Desktop.Controls.Themes.AntDesign;
 using AtomUI.DesignLanguages.AntDesign;
+using AtomUI.Fonts.AlibabaSans;
 using AtomUI.Theme;
 using Avalonia;
 using Avalonia.Headless;
@@ -43,6 +44,7 @@ public static class TestAppBuilder
                          .UseReactiveUI(build =>
                              build.ConfigureViewLocator(locator =>
                                  global::MaterialGallery.MaterialGalleryModule.RegisterViews(locator)))
+                         .WithFontAlibabaSans()
                          .UseAtomUI(static builder =>
                          {
                              BaseGalleryApplication.ConfigureCore(builder);

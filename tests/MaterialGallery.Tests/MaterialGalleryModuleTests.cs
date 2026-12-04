@@ -20,8 +20,8 @@ public class MaterialGalleryModuleTests
 
         configuration.Branding.AppName.ShouldBe("AtomUI Material Icons");
         configuration.Branding.Logo.ShouldBe("avares://MaterialGallery/Assets/atomui-oss.svg");
-        configuration.Branding.VersionText.ShouldBe("v6.3.0");
-        GalleryVersionInfo.DisplayVersion.ShouldBe("v6.3.0");
+        configuration.Branding.VersionText.ShouldBe("v6.3.2");
+        GalleryVersionInfo.DisplayVersion.ShouldBe("v6.3.2");
 
         var links = configuration.Branding.Links.ToDictionary(link => link.Key.Value, link => link.Uri);
         links["Website"].ShouldBe(GalleryProjectLinks.Website);

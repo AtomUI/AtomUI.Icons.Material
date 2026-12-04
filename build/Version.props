@@ -2,7 +2,7 @@
     <PropertyGroup>
         <NoWarn>$(NoWarn);CS7035</NoWarn>
         <AvaloniaVersion>12.2.0</AvaloniaVersion>
-        <AtomUIVersion>6.3.0</AtomUIVersion>
-        <MaterialVersion>6.3.0</MaterialVersion>
+        <AtomUIVersion>6.3.2</AtomUIVersion>
+        <MaterialVersion>6.3.2</MaterialVersion>
     </PropertyGroup>
 </Project>

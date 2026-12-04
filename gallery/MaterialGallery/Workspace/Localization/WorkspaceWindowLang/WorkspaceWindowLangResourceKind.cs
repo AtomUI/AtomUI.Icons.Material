@@ -18,7 +18,7 @@ public enum WorkspaceWindowLangResourceKind
     MenuItemDarkMode,
     MenuItemCompactMode,
     MenuItemEnableMotion,
-    MenuItemEnableWaveSpirit,
+    MenuItemEnableInteractionEffect,
     NavigationIconThemeOutlined,
     NavigationIconThemeFilled,
     NavigationIconThemeRounded,

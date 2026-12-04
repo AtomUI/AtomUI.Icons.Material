@@ -57,10 +57,10 @@
                                ToggleType="CheckBox"
                                IsChecked="True"
                                Tag="{x:Static workspaceviews:WindowMenuItemKind.Motion}" />
-                <atom:MenuItem Header="{gallery:WorkspaceWindowLangResource MenuItemEnableWaveSpirit}"
+                <atom:MenuItem Header="{gallery:WorkspaceWindowLangResource MenuItemEnableInteractionEffect}"
                                ToggleType="CheckBox"
                                IsChecked="True"
-                               Tag="{x:Static workspaceviews:WindowMenuItemKind.WaveSpirit}" />
+                               Tag="{x:Static workspaceviews:WindowMenuItemKind.InteractionEffect}" />
             </atom:MenuItem>
             <atom:MenuItem Header="{gallery:WorkspaceWindowLangResource MenuItemLanguage}">
                 <atom:MenuItem Header="简体中文"

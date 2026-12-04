@@ -20,7 +20,7 @@ internal enum WindowMenuItemKind
     DarkMode,
     Compact,
     Motion,
-    WaveSpirit,
+    InteractionEffect,
     LanguageZhCN,
     LanguageZhTW,
     LanguageEnUS,
@@ -138,7 +138,7 @@ public partial class WorkspaceWindow : ReactiveWindow<WorkspaceWindowViewModel>
             case WindowMenuItemKind.Motion:
                 ViewModel.ToggleMotionCommand.Execute(menuItem.IsChecked).Subscribe();
                 break;
-            case WindowMenuItemKind.WaveSpirit:
+            case WindowMenuItemKind.InteractionEffect:
                 ViewModel.ToggleWaveSpiritCommand.Execute(menuItem.IsChecked).Subscribe();
                 break;
             case WindowMenuItemKind.LanguageZhCN:
